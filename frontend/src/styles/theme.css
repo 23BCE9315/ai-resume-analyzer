@@ -1,0 +1,130 @@
+/*
+  theme.css
+
+  Dark and light palettes as CSS custom properties, switched via a
+  data-theme attribute on <html> (set by ThemeContext.jsx). Scoping
+  under [data-theme="..."] rather than prefers-color-scheme means the
+  in-app toggle always wins over OS settings, and the choice can be
+  persisted (localStorage + the user's saved account preference).
+
+  Scope note: these variables are wired into the app shell — page
+  background, Sidebar, TopNavbar, and Card (src/components/ui/Card.jsx)
+  — which is what's visible on every screen regardless of which
+  feature page is open. Most individual page components still use
+  hardcoded dark-mode hex values for their own headings/body text
+  (e.g. "#f1f5f9", "#64748b"), the same way the rest of this app was
+  originally built. Migrating every page's inline styles to these
+  variables is a larger follow-up pass, not included here.
+*/
+
+:root[data-theme="dark"] {
+  --bg-app: #07090f;
+  --bg-app-alt: #030712;
+  --bg-card: rgba(255, 255, 255, 0.03);
+  --bg-card-hover: rgba(255, 255, 255, 0.05);
+  --bg-surface: rgba(255, 255, 255, 0.04);
+  --bg-header: rgba(10, 12, 20, 0.7);
+  --bg-sidebar: rgba(10, 12, 20, 0.75);
+  --bg-dropdown: rgba(15, 17, 28, 0.97);
+
+  --border-card: rgba(255, 255, 255, 0.08);
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  --border-strong: rgba(255, 255, 255, 0.1);
+
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-tertiary: #94a3b8;
+  --text-muted: #64748b;
+  --text-faint: #475569;
+
+  --grid-line: rgba(99, 102, 241, 0.02);
+  --glow: rgba(99, 102, 241, 0.07);
+
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 20px 40px rgba(0, 0, 0, 0.25);
+
+  /* Accent color (user-selectable in Settings > Appearance). --accent
+     itself is set inline on <html> by ThemeContext.jsx from the
+     account's accent_color / localStorage — everything below derives
+     from it via color-mix so every accent choice gets a matching
+     hover/active/text/gradient variant for free. */
+  --accent: #6366f1;
+  --accent-hover: color-mix(in srgb, var(--accent) 85%, white);
+  --accent-active-bg: color-mix(in srgb, var(--accent) 16%, transparent);
+  --accent-active-border: color-mix(in srgb, var(--accent) 32%, transparent);
+  --accent-active-text: color-mix(in srgb, var(--accent) 55%, white);
+  --accent-gradient: linear-gradient(135deg, color-mix(in srgb, var(--accent) 100%, white 15%), var(--accent));
+
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  --bg-app: #f4f5fa;
+  --bg-app-alt: #eef0f8;
+  --bg-card: rgba(15, 23, 42, 0.03);
+  --bg-card-hover: rgba(15, 23, 42, 0.05);
+  --bg-surface: rgba(15, 23, 42, 0.04);
+  --bg-header: rgba(255, 255, 255, 0.75);
+  --bg-sidebar: rgba(255, 255, 255, 0.8);
+  --bg-dropdown: rgba(255, 255, 255, 0.98);
+
+  --border-card: rgba(15, 23, 42, 0.09);
+  --border-subtle: rgba(15, 23, 42, 0.07);
+  --border-strong: rgba(15, 23, 42, 0.12);
+
+  --text-primary: #0f172a;
+  --text-secondary: #1e293b;
+  --text-tertiary: #475569;
+  --text-muted: #64748b;
+  --text-faint: #94a3b8;
+
+  --grid-line: rgba(99, 102, 241, 0.05);
+  --glow: rgba(99, 102, 241, 0.1);
+
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.6) inset, 0 12px 32px rgba(15, 23, 42, 0.08);
+
+  --accent: #6366f1;
+  --accent-hover: color-mix(in srgb, var(--accent) 85%, black);
+  --accent-active-bg: color-mix(in srgb, var(--accent) 12%, transparent);
+  --accent-active-border: color-mix(in srgb, var(--accent) 30%, transparent);
+  --accent-active-text: color-mix(in srgb, var(--accent) 75%, black 15%);
+  --accent-gradient: linear-gradient(135deg, color-mix(in srgb, var(--accent) 100%, white 15%), var(--accent));
+
+  color-scheme: light;
+}
+
+/* Fallback for anything rendered before ThemeContext sets the
+   attribute (e.g. first paint) — defaults to dark, matching the
+   app's original always-dark design. */
+:root {
+  --bg-app: #07090f;
+  --bg-app-alt: #030712;
+  --bg-card: rgba(255, 255, 255, 0.03);
+  --bg-card-hover: rgba(255, 255, 255, 0.05);
+  --bg-surface: rgba(255, 255, 255, 0.04);
+  --bg-header: rgba(10, 12, 20, 0.7);
+  --bg-sidebar: rgba(10, 12, 20, 0.75);
+  --bg-dropdown: rgba(15, 17, 28, 0.97);
+  --border-card: rgba(255, 255, 255, 0.08);
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  --border-strong: rgba(255, 255, 255, 0.1);
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-tertiary: #94a3b8;
+  --text-muted: #64748b;
+  --text-faint: #475569;
+  --grid-line: rgba(99, 102, 241, 0.02);
+  --glow: rgba(99, 102, 241, 0.07);
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 20px 40px rgba(0, 0, 0, 0.25);
+  --accent: #6366f1;
+  --accent-hover: color-mix(in srgb, var(--accent) 85%, white);
+  --accent-active-bg: color-mix(in srgb, var(--accent) 16%, transparent);
+  --accent-active-border: color-mix(in srgb, var(--accent) 32%, transparent);
+  --accent-active-text: color-mix(in srgb, var(--accent) 55%, white);
+  --accent-gradient: linear-gradient(135deg, color-mix(in srgb, var(--accent) 100%, white 15%), var(--accent));
+}
+
+body {
+  background: var(--bg-app);
+  color: var(--text-primary);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
