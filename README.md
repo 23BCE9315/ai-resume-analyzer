@@ -49,20 +49,36 @@ This project answers all of them from a single upload, and every score comes wit
  
 ## How it works
  
+## System Architecture
+
+```mermaid
+flowchart TD
+    A["React Frontend<br/>Resume Upload · Dashboard · Feature Pages"]
+    B["FastAPI Backend<br/>Request Validation · API Routing"]
+    C["Resume Processing<br/>PDF Extractor · Structured Resume Data"]
+    D["Service Layer<br/>ATS · Job Matching · Interview Prep<br/>Company Readiness · Roadmap · Generators"]
+    E[("SQLite Database<br/>Users · Analysis History")]
+
+    A -->|"PDF Upload / JSON Requests"| B
+    B --> C
+    C -->|"Parsed Resume Dictionary"| D
+    D -->|"Feature Results"| B
+    B -->|"JSON Response"| A
+    B <-->|"Authentication & History"| E
+
+    classDef frontend fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    classDef backend fill:#d1fae5,stroke:#059669,color:#064e3b
+    classDef service fill:#fef3c7,stroke:#d97706,color:#78350f
+    classDef database fill:#f3e8ff,stroke:#9333ea,color:#581c87
+
+    class A frontend
+    class B,C backend
+    class D service
+    class E database
 ```
-Browser (React)
-   |  JSON over HTTP
-   v
-API layer         backend/main.py          validates the request, calls one function
-   |
-   v
-Service layer     backend/services/*.py    all the real logic, no web knowledge
-                  pdf_extractor.py
-                  job_matcher.py
-   |  (login and history only)
-   v
-Database          SQLite via SQLAlchemy    users + history tables
-```
+
+The core idea: **one PDF becomes one structured dictionary, and every feature is a separate function of that dictionary.**
+
  
 The core idea: **one PDF becomes one structured dictionary, and every feature is a separate function of that dictionary.** The features do not depend on each other.
  
